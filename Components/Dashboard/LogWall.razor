@@ -2,46 +2,68 @@
 @using PruebaSSR.Services
 @inject LogService LogService
 
-<div class="card bg-dark text-white border-secondary shadow mb-4">
-  <div class="card-header border-secondary">
-    <h5 class="mb-0"><i class="bi bi-journal-text"></i> Maintenance Logs (Simulated)</h5>
-  </div>
-  <div class="card-body">
-    <EditForm Model="newLog" OnValidSubmit="SaveLog" class="mb-4" FormName="AddLogForm">
+<MudCard Elevation="4" Class="mb-4 rounded-lg border border-secondary"
+         Style="background: rgba(30, 30, 30, 0.8); backdrop-filter: blur(10px);">
+  <MudCardHeader Class="border-b border-secondary">
+    <CardHeaderAvatar>
+      <MudIcon Icon="@Icons.Material.Filled.Assignment" Color="Color.Info" />
+    </CardHeaderAvatar>
+    <CardHeaderContent>
+      <MudText Typo="Typo.h6" Class="text-white fw-bold">Maintenance Logs</MudText>
+    </CardHeaderContent>
+  </MudCardHeader>
+  <MudCardContent>
+    <EditForm Model="newLog" OnValidSubmit="SaveLog" class="mb-6" FormName="AddLogForm">
       <DataAnnotationsValidator />
-      <div class="input-group">
-        <InputText @bind-Value="newLog.Message" class="form-control bg-dark text-white border-secondary"
-                   placeholder="Write a maintenance note..." />
-        <button type="submit" class="btn btn-outline-success">Save Note</button>
+      <div class="d-flex gap-2 align-start">
+        <MudTextField @bind-Value="newLog.Message" Label="Write a maintenance note..." Variant="Variant.Outlined"
+                      Margin="Margin.Dense" class="flex-grow-1" For="@(() => newLog.Message)" />
+        <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Success" Class="mt-1"
+                   StartIcon="@Icons.Material.Filled.Add">
+          Save
+        </MudButton>
       </div>
-      <ValidationMessage For="@(() => newLog.Message)" class="text-danger small" />
     </EditForm>
 
     <div class="log-list" style="max-height: 400px; overflow-y: auto;">
       @if (logs == null)
       {
-        <p>Loading logs...</p>
+        <div class="d-flex justify-center pa-4">
+          <MudProgressCircular Color="Color.Info" Indeterminate="true" />
+        </div>
       }
       else if (!logs.Any())
       {
-        <p class="text-muted italic">No logs found. Add your first note above.</p>
-      }
-      else
-      {
-        @foreach (var log in logs)
-        {
-          <div class="border-bottom border-secondary py-2">
-            <div class="d-flex justify-content-between">
-              <span class="text-info small">@log.Timestamp.ToString("yyyy-MM-dd HH:mm")</span>
-              <button class="btn btn-sm text-danger" @onclick="() => DeleteLog(log.Id)"><i class="bi bi-trash"></i></button>
-            </div>
-            <div class="mt-1">@log.Message</div>
-          </div>
+        <MudText Typo="Typo.body2" Class="text-secondary italic pa-4 text-center">No logs found. Add your first note
+          above.</MudText>
         }
-      }
-    </div>
-  </div>
-</div>
+            else
+        {
+          <MudTimeline TimelinePosition="TimelinePosition.Left" Class="pa-0">
+            @foreach (var log in logs)
+            {
+              <MudTimelineItem Color="Color.Info" Size="Size.Small">
+                <ItemOpposite>
+                  <MudText Typo="Typo.caption" Class="text-secondary">@log.Timestamp.ToString("HH:mm")</MudText>
+                </ItemOpposite>
+                <ItemContent>
+                  <MudPaper Elevation="0" Class="pa-2 bg-transparent">
+                    <div class="d-flex justify-space-between align-start">
+                      <MudText Typo="Typo.body2" Class="text-white">@log.Message</MudText>
+                      <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small"
+                                     OnClick="() => DeleteLog(log.Id)" Class="pa-0 ml-2" />
+                    </div>
+                    <MudText Typo="Typo.caption" Class="text-secondary d-block mt-1">@log.Timestamp.ToString("yyyy-MM-dd")
+                    </MudText>
+                  </MudPaper>
+                </ItemContent>
+              </MudTimelineItem>
+            }
+          </MudTimeline>
+        }
+      </div>
+    </MudCardContent>
+  </MudCard>
 
 @code {
   private MaintenanceLog newLog = new();

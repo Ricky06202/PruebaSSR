@@ -4,23 +4,26 @@
 
 <PageTitle>Server Pulse Monitor - Dashboard</PageTitle>
 
-<div class="container-fluid py-4">
-  <div class="row mb-4">
-    <div class="col-12">
-      <h2 class="text-white mb-4"><i class="bi bi-speedometer2"></i> Server Pulse Monitor</h2>
-    </div>
-  </div>
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-8 mb-8">
+  <MudGrid>
+    <MudItem xs="12" Class="mb-4">
+      <div class="d-flex align-center gap-4">
+        <MudIcon Icon="@Icons.Material.Filled.Speed" Size="Size.Large" Color="Color.Info" />
+        <MudText Typo="Typo.h4" Class="text-white fw-bold">Server Pulse Monitor</MudText>
+      </div>
+    </MudItem>
 
-  <div class="row">
-    <!-- Real-time Metrics -->
-    <div class="col-lg-8">
-      <ResourceDashboard />
-      <Terminal />
-    </div>
+    <!-- Main Content Area -->
+    <MudItem xs="12" Lg="8">
+      <MudStack Spacing="6">
+        <ResourceDashboard />
+        <Terminal />
+      </MudStack>
+    </MudItem>
 
-    <!-- Maintenance Logs -->
-    <div class="col-lg-4">
+    <!-- Sidebar Area -->
+    <MudItem xs="12" Lg="4">
       <LogWall />
-    </div>
-  </div>
-</div>
+    </MudItem>
+  </MudGrid>
+</MudContainer>

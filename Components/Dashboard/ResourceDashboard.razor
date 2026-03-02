@@ -2,47 +2,52 @@
 @using PruebaSSR.Services
 @inject ServerMetricsService MetricsService
 
-<div class="card bg-dark text-white border-secondary mb-4 shadow">
-    <div class="card-header border-secondary d-flex justify-content-between align-items-center">
-        <h5 class="mb-0"><i class="bi bi-cpu"></i> System Status</h5>
-        <span class="badge @(metrics.IsLinux ? "bg-success" : "bg-warning text-dark")">
-            @(metrics.IsLinux ? "Linux Native" : "Mock/Windows")
-        </span>
-    </div>
-    <div class="card-body">
-        <div class="row text-center">
-            <div class="col-md-6 mb-3">
-                <h6>CPU Usage</h6>
-                <div class="progress bg-secondary" style="height: 25px;">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated @(GetCpuColor())" 
-                         role="progressbar" 
-                         style="width: @(metrics.CpuUsage.ToString("F1"))%" 
-                         aria-valuenow="@metrics.CpuUsage" 
-                         aria-valuemin="0" 
-                         aria-valuemax="100">
-                        @metrics.CpuUsage.ToString("F1")%
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 mb-3">
-                <h6>RAM Usage</h6>
-                <div class="progress bg-secondary" style="height: 25px;">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated @(GetRamColor())" 
-                         role="progressbar" 
-                         style="width: @(metrics.RamUsage.ToString("F1"))%" 
-                         aria-valuenow="@metrics.RamUsage" 
-                         aria-valuemin="0" 
-                         aria-valuemax="100">
-                        @metrics.RamUsage.ToString("F1")%
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="text-muted small mt-2">
-            Last update: @DateTime.Now.ToString("HH:mm:ss")
-        </div>
-    </div>
-</div>
+<MudCard Elevation="4" Class="mb-4 rounded-lg border border-secondary"
+         Style="background: rgba(30, 30, 30, 0.8); backdrop-filter: blur(10px);">
+    <MudCardHeader>
+        <CardHeaderAvatar>
+            <MudIcon Icon="@Icons.Material.Filled.Memory" Color="Color.Info" Title="System Status" />
+        </CardHeaderAvatar>
+        <CardHeaderContent>
+            <MudText Typo="Typo.h6" Class="text-white fw-bold">System Status</MudText>
+        </CardHeaderContent>
+        <CardHeaderActions>
+            <MudChip T="string" Color="@(metrics.IsLinux? Color.Success: Color.Warning)" Variant="Variant.Filled"
+                     Size="Size.Small">
+                @(metrics.IsLinux ? "Linux Native" : "Mock/Windows")
+            </MudChip>
+        </CardHeaderActions>
+    </MudCardHeader>
+    <MudCardContent>
+        <MudGrid>
+            <MudItem xs="12" md="6">
+                <MudStack Spacing="2">
+                    <div class="d-flex justify-space-between align-center">
+                        <MudText Typo="Typo.subtitle2" Class="text-secondary">CPU Usage</MudText>
+                        <MudText Typo="Typo.body2" Class="fw-bold" Color="@GetCpuMudColor()">
+                            @metrics.CpuUsage.ToString("F1")%</MudText>
+                        </div>
+                        <MudProgressLinear Color="@GetCpuMudColor()" Value="@metrics.CpuUsage" Size="Size.Large"
+                                           Rounded="true" />
+                    </MudStack>
+                </MudItem>
+                <MudItem xs="12" md="6">
+                    <MudStack Spacing="2">
+                        <div class="d-flex justify-space-between align-center">
+                            <MudText Typo="Typo.subtitle2" Class="text-secondary">RAM Usage</MudText>
+                            <MudText Typo="Typo.body2" Class="fw-bold" Color="@GetRamMudColor()">
+                                @metrics.RamUsage.ToString("F1")%</MudText>
+                            </div>
+                            <MudProgressLinear Color="@GetRamMudColor()" Value="@metrics.RamUsage" Size="Size.Large"
+                                               Rounded="true" />
+                        </MudStack>
+                    </MudItem>
+                </MudGrid>
+                <MudText Typo="Typo.caption" Class="text-secondary mt-4 d-block">
+                    Last update: @DateTime.Now.ToString("HH:mm:ss")
+                </MudText>
+            </MudCardContent>
+        </MudCard>
 
 @code {
     private ServerMetrics metrics = new();
@@ -61,8 +66,14 @@
         }, null, 0, 2000);
     }
 
+    private Color GetCpuMudColor() => metrics.CpuUsage > 80 ? Color.Error : metrics.CpuUsage > 50 ? Color.Warning :
+Color.Info;
+    private Color GetRamMudColor() => metrics.RamUsage > 85 ? Color.Error : metrics.RamUsage > 60 ? Color.Warning :
+Color.Success;
+
     private string GetCpuColor() => metrics.CpuUsage > 80 ? "bg-danger" : metrics.CpuUsage > 50 ? "bg-warning" : "bg-info";
-    private string GetRamColor() => metrics.RamUsage > 85 ? "bg-danger" : metrics.RamUsage > 60 ? "bg-warning" : "bg-success";
+    private string GetRamColor() => metrics.RamUsage > 85 ? "bg-danger" : metrics.RamUsage > 60 ? "bg-warning" :
+"bg-success";
 
     public void Dispose()
     {

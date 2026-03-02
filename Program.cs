@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.HttpOverrides;
 using PruebaSSR.Components;
 using PruebaSSR.Services;
+using MudBlazor;
+using MudBlazor.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +14,7 @@ builder.Services.AddRazorComponents()
 builder.Services.AddSingleton<ServerMetricsService>();
 builder.Services.AddScoped<BashTerminalService>();
 builder.Services.AddSingleton<LogService>();
+builder.Services.AddMudServices();
 
 var app = builder.Build();
 
