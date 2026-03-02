@@ -1,0 +1,26 @@
+﻿@inherits LayoutComponentBase
+
+<div class="page bg-black min-vh-100 text-white">
+    <div class="sidebar bg-dark border-end border-secondary d-none d-md-block">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div
+            class="top-row px-4 bg-dark border-bottom border-secondary d-flex align-items-center justify-content-between">
+            <span class="fw-bold text-info">PULSE MONITOR v1.0</span>
+            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank"
+               class="text-secondary text-decoration-none small">Docs</a>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+<div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>

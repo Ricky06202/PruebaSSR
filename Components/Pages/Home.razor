@@ -1,0 +1,26 @@
+﻿@page "/"
+@using PruebaSSR.Components.Dashboard
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+
+<PageTitle>Server Pulse Monitor - Dashboard</PageTitle>
+
+<div class="container-fluid py-4">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="text-white mb-4"><i class="bi bi-speedometer2"></i> Server Pulse Monitor</h2>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Real-time Metrics -->
+    <div class="col-lg-8">
+      <ResourceDashboard />
+      <Terminal />
+    </div>
+
+    <!-- Maintenance Logs -->
+    <div class="col-lg-4">
+      <LogWall />
+    </div>
+  </div>
+</div>

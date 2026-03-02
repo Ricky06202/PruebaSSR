@@ -1,0 +1,24 @@
+﻿<div class="top-row ps-3 navbar navbar-dark bg-dark border-bottom border-secondary">
+    <div class="container-fluid">
+        <a class="navbar-brand text-info fw-bold" href="">Pulse Admin</a>
+    </div>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable bg-dark" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="flex-column p-2">
+        <div class="nav-item px-3">
+            <NavLink class="nav-link text-white d-flex align-items-center" href="" Match="NavLinkMatch.All">
+                <i class="bi bi-speedometer2 me-2"></i> Dashboard
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3 mt-4">
+            <div class="small text-secondary px-3 mb-2 text-uppercase fw-bold" style="font-size: 0.7rem;">System</div>
+            <NavLink class="nav-link text-white d-flex align-items-center" href="weather">
+                <i class="bi bi-cloud-sun me-2"></i> Weather Mock
+            </NavLink>
+        </div>
+    </nav>
+</div>

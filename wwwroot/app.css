@@ -1,0 +1,62 @@
+/* Dashboard Custom Styles */
+body {
+  background-color: #000 !important;
+  color: #eee;
+}
+
+.bg-dark {
+  background-color: #121212 !important;
+}
+
+.border-secondary {
+  border-color: #333 !important;
+}
+
+.card {
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.sidebar {
+  width: 250px;
+}
+
+main {
+  flex: 1;
+}
+
+.top-row {
+  height: 3.5rem;
+}
+
+/* Terminal Styling */
+.terminal-container {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  border: 1px solid #333;
+}
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    display: none;
+  }
+}
+
+.blazor-error-boundary::after {
+  content: 'An error has occurred.';
+}
+
+.darker-border-checkbox.form-check-input {
+  border-color: #929292;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}

@@ -1,0 +1,74 @@
+@using PruebaSSR.Data.Models
+@using PruebaSSR.Services
+@inject LogService LogService
+
+<div class="card bg-dark text-white border-secondary shadow mb-4">
+  <div class="card-header border-secondary">
+    <h5 class="mb-0"><i class="bi bi-journal-text"></i> Maintenance Logs (Simulated)</h5>
+  </div>
+  <div class="card-body">
+    <EditForm Model="newLog" OnValidSubmit="SaveLog" class="mb-4" FormName="AddLogForm">
+      <DataAnnotationsValidator />
+      <div class="input-group">
+        <InputText @bind-Value="newLog.Message" class="form-control bg-dark text-white border-secondary"
+                   placeholder="Write a maintenance note..." />
+        <button type="submit" class="btn btn-outline-success">Save Note</button>
+      </div>
+      <ValidationMessage For="@(() => newLog.Message)" class="text-danger small" />
+    </EditForm>
+
+    <div class="log-list" style="max-height: 400px; overflow-y: auto;">
+      @if (logs == null)
+      {
+        <p>Loading logs...</p>
+      }
+      else if (!logs.Any())
+      {
+        <p class="text-muted italic">No logs found. Add your first note above.</p>
+      }
+      else
+      {
+        @foreach (var log in logs)
+        {
+          <div class="border-bottom border-secondary py-2">
+            <div class="d-flex justify-content-between">
+              <span class="text-info small">@log.Timestamp.ToString("yyyy-MM-dd HH:mm")</span>
+              <button class="btn btn-sm text-danger" @onclick="() => DeleteLog(log.Id)"><i class="bi bi-trash"></i></button>
+            </div>
+            <div class="mt-1">@log.Message</div>
+          </div>
+        }
+      }
+    </div>
+  </div>
+</div>
+
+@code {
+  private MaintenanceLog newLog = new();
+  private List<MaintenanceLog>? logs;
+
+  protected override async Task OnInitializedAsync()
+  {
+    await LoadLogs();
+  }
+
+  private async Task LoadLogs()
+  {
+    logs = await LogService.GetLogsAsync();
+  }
+
+  private async Task SaveLog()
+  {
+    if (string.IsNullOrWhiteSpace(newLog.Message)) return;
+
+    await LogService.AddLogAsync(newLog.Message);
+    newLog = new MaintenanceLog();
+    await LoadLogs();
+  }
+
+  private async Task DeleteLog(int id)
+  {
+    await LogService.DeleteLogAsync(id);
+    await LoadLogs();
+  }
+}
